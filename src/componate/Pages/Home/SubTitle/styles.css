@@ -42,15 +42,15 @@
     }
     
     &:nth-of-type(1) { 
-      animation: rotate-text-up 1.5s .75s; 
+      animation: rotate-text-loop 4.5s .75s infinite; 
     }
     
     &:nth-of-type(2) { 
-      animation: rotate-text-up 1.5s 2s; 
+      animation: rotate-text-loop 4.5s 2.25s infinite; 
     }  
     
     &:nth-of-type(3) { 
-      animation: fade-text-in 1.5s 3.25s forwards;
+      animation: rotate-text-loop 4.5s 3.75s infinite;
     }
   }
   
@@ -85,3 +85,21 @@
   }
   
   
+  /* One full cycle is 4.5s; each word is on screen for a third of it,
+     then waits while the other two take their turn. */
+  @keyframes rotate-text-loop {
+    0% {
+      transform: translate3d(0, 80px, 0);
+      opacity: 0;
+    }
+
+    7%, 27% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    33%, 100% {
+      transform: translate3d(0, -40px, 0);
+      opacity: 0;
+    }
+  }

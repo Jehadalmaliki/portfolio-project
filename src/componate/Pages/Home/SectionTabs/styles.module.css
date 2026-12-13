@@ -1,0 +1,61 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(3, 28, 7, 0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #1d5a2a;
+}
+
+.bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #3f7a4a;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  color: #d7e8d9;
+}
+
+.passed {
+  color: #8fbf97;
+}
+
+.active {
+  color: #43ee61;
+  border-bottom-color: #43ee61;
+  background: rgba(67, 238, 97, 0.08);
+}
+
+/* Small screens only, at the bottom so it doesn't cover the logo bar.
+   Wide screens use the console panel on the right instead. */
+.bar {
+  top: auto;
+  bottom: 0;
+  border-bottom: 0;
+  border-top: 1px solid #1d5a2a;
+}
+
+@media (min-width: 1100px) {
+  .bar {
+    display: none;
+  }
+}

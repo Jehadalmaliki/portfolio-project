@@ -3,15 +3,14 @@ import { motion, useTransform } from "framer-motion";
 import './SplitScreenOverride.styles.css'
 import SplitScreen from "../../../SplitScreen/SplitScreen";
 import { ErrorBoundary } from "../../../SplitScreen/ErrorBoundary";
-import { Navbar } from "../../../RTL/NavbarRTL/NavbarRtl";
 import { NavbarLft } from "../../../LTR/NavbarLTR/NavbarLtr";
-import Reactspring from "../ParallaxLTR";
+import { Navbar } from "../../../RTL/NavbarRTL/NavbarRtl";
+import ProjectStack from "../ProjectStack";
 import FerrisWheel from "../FerrisWheel";
 import Title from "../Title";
 import HText from "../HeadlineText";
 import Content from "../Content";
 import HelloButton from "../HelloButton";
-import ReactspringB from "../ParallaxLTRB";
 import Contact from "../ContactMe";
 import ContactTRL from "../ContactMeTRL";
 import SubTite from "../SubTitle";
@@ -46,7 +45,7 @@ export function SplitScreenOverride() {
               className= "leftPane"
             >
               {" "}
-              <Navbar />  
+              <Navbar />
               <Title />
               <HText />
               <Content />
@@ -66,7 +65,7 @@ export function SplitScreenOverride() {
               className="rightPane"
             >
                
-               <ReactspringB/>
+               <ProjectStack />
               <NavbarLft />
             </motion.div>
           }
@@ -82,7 +81,7 @@ export function SplitScreenOverride() {
               transition={{ duration: 1, delay: 1 }}
               className= "leftPane"
             >
-              <Reactspring />
+              <ProjectStack />
               <NavbarLft />
             </motion.div>
           }
@@ -93,6 +92,7 @@ export function SplitScreenOverride() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
             >
+      
               <Navbar />
       
               <Title />
