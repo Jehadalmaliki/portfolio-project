@@ -1,15 +1,13 @@
 import * as React from "react";
 import { BrowserRouter,Route,Routes  } from "react-router-dom";
 import { Home } from "./componate/Pages/Home";
-import {Works} from "./componate/Pages/Works";
-import {Contact} from "./componate/Pages/Contact";
+import { About } from "./componate/Pages/About";
 export default function App() {
       return (      
        <BrowserRouter>      
      <Routes> 
           <Route exact path="/" element={<Home/>} />
-          <Route path="/contact" element={<Contact/>} />
-          <Route path="/works" element={<Works/>} />
+          <Route path="/about" element={<About/>} />
           </Routes>  
         </BrowserRouter>
         

@@ -1,0 +1,82 @@
+.panel {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: block;
+    width: 250px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #020f04;
+    border-left: 1px solid #1d5a2a;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+  }
+}
+
+.file {
+  display: inline-block;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid #43ee61;
+  color: #43ee61;
+  font-weight: bold;
+}
+
+.code {
+  padding-top: 0.75rem;
+  border-top: 1px solid #1d5a2a;
+}
+
+.block {
+  overflow: hidden;
+  color: #5f9a6a;
+  transition: color 0.3s ease;
+}
+
+/* The block of the section you are in is the bright one. */
+.current {
+  color: #d7e8d9;
+}
+
+.line {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  height: 1.2rem;
+  line-height: 1.2rem;
+  text-align: left;
+  white-space: pre;
+}
+
+button.line {
+  cursor: pointer;
+}
+
+.number {
+  flex: none;
+  width: 2.2rem;
+  padding-right: 0.7rem;
+  color: #2c5a35;
+  text-align: right;
+}
+
+.comment {
+  color: #43ee61;
+}
+
+button.line:hover .comment,
+button.line:focus-visible .comment {
+  text-decoration: underline;
+}

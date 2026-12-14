@@ -1,7 +1,7 @@
 .sentence-container {
   font-size: 24px;
   font-weight: bold;
-  color: #3d903d;
+  color: #9fcaa7;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -46,4 +46,16 @@
   margin: 2px 1px;
 }
 
+}
+
+/* One word: its letters stay together on the same line. */
+.sentence-container .sentence-word {
+  display: inline-flex;
+  white-space: nowrap;
+  margin: 2px 0.45em 2px 0;
+}
+
+.sentence-container .sentence-word span {
+  display: inline-block;
+  margin: 0 1px;
 }

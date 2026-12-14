@@ -1,0 +1,110 @@
+/* Each slot is one screen tall and sticks to the top while the page scrolls,
+   so each new card slides up over the one before it, like cards on a pile. */
+.stack {
+  position: relative;
+  background: #031c07;
+}
+
+.slot {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* The card fills the whole pane with a green background; the screenshot
+   sits in the middle as a framed picture, with the text at the bottom. */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 12vh 7% 11rem;
+  overflow: hidden;
+  border-top: 1px solid #43ee61;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
+  transform-origin: top center;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 5rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, #031c07 55%, rgba(3, 28, 7, 0));
+  color: #d7e8d9;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.body p {
+  margin: 0;
+}
+
+.count {
+  color: #8fbf97;
+  font-size: 0.8rem;
+  letter-spacing: 0.15rem;
+}
+
+.name {
+  margin: 0.25rem 0;
+  color: #43ee61;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+}
+
+.role {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.text {
+  margin-top: 0.5rem !important;
+  line-height: 1.5;
+}
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.75rem !important;
+}
+
+.links a {
+  color: #43ee61;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}
+
+/* Below 1100px the section tabs cover the bottom of the screen. */
+@media (max-width: 1099px) {
+  .body {
+    padding-bottom: 4rem;
+  }
+}
+
+/* Phones: less side padding, so the screenshot can be larger. */
+@media (max-width: 767px) {
+  .card {
+    padding: 12vh 5% 12rem;
+  }
+
+  .body {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}

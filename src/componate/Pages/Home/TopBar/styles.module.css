@@ -1,0 +1,71 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 10vh;
+  padding: 0 2rem;
+  border-bottom: 2px solid #43ee61;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo {
+  width: 2.5rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #43ee61;
+  text-align: left;
+}
+
+/* The logo component carries a large bottom margin meant for its old
+   place; here it has to sit centred in the bar. */
+.logo > div {
+  margin-bottom: 0 !important;
+}
+
+.links {
+  display: flex;
+  gap: 3.5rem;
+}
+
+.links button {
+  padding: 5px;
+  border: 0;
+  background: none;
+  color: #43ee61;
+  font-family: inherit;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.links button:hover,
+.links button:focus-visible {
+  color: #3f894c;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    padding: 0 1rem;
+  }
+
+  .links {
+    gap: 1rem;
+  }
+
+  .links button {
+    font-size: 16px;
+  }
+}

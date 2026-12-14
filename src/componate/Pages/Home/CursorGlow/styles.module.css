@@ -1,0 +1,73 @@
+/* Only for devices with a real mouse. */
+.layer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+/* One blurred piece of the tail. */
+.tail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: #43ee61;
+  filter: blur(6px);
+  mix-blend-mode: screen;
+}
+
+.bugWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* The bug: its head sits on the pointer position. The glow around it
+   pulses and the bug wiggles as if it were walking. */
+.bug {
+  width: 30px;
+  height: 30px;
+  margin: -5px 0 0 -15px;
+  transform-origin: 50% 20%;
+}
+
+.bug svg {
+  display: block;
+  animation: wiggle 0.6s ease-in-out infinite, pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(67, 238, 97, 0.7)) blur(0.4px);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(67, 238, 97, 1)) blur(0.4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bug svg {
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(67, 238, 97, 0.9));
+  }
+}
