@@ -28,6 +28,11 @@ export const sections = [
     label: "experience.section",
     code: ["release.ship({", "  tested: true,", "  by: qa.name,", "});"],
   },
+  {
+    id: "contact",
+    label: "contact.section",
+    code: ['ticket.open("QA-1235");', "ticket.assign(qa);", "// say hello"],
+  },
 ];
 
 export function scrollToSection(id) {
