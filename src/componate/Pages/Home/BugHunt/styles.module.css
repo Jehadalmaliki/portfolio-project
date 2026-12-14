@@ -1,0 +1,91 @@
+/* Covers the intro pane. Clicks pass through it, except on the bugs. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The point a bug is at; the bug is centred on it. */
+.spot {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.bug {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a8f04a;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 6px rgba(168, 240, 74, 0.6));
+}
+
+.bug svg {
+  display: block;
+  animation: scuttle 0.35s ease-in-out infinite;
+}
+
+@keyframes scuttle {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+.splat {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #43ee61;
+  background: rgba(67, 238, 97, 0.25);
+}
+
+.fixed {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 0.15rem 0.6rem;
+  border: 1px solid #43ee61;
+  border-radius: 1rem;
+  background: #031c07;
+  color: #43ee61;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.score {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  margin: 0;
+  color: #ff5d5d;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.05rem;
+}
+
+.clear {
+  color: #43ee61;
+}
+
+.score span {
+  display: inline-block;
+}

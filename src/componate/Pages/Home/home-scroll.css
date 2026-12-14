@@ -1,0 +1,176 @@
+/* One-page scroll: the hero (project cards + intro) scrolls first,
+   then the About sections follow underneath.
+
+   clip-path keeps the fixed pieces of the hero (top bar, tools wheel,
+   contact icons) inside the hero, so they don't float over the About part. */
+.heroClip {
+  clip-path: inset(0);
+}
+
+@media (min-width: 768px) {
+  /* The left column is as tall as all the cards together; the page scroll
+     moves through it while the intro on the right stays pinned. */
+  .heroClip .container {
+    height: auto;
+    align-items: flex-start;
+  }
+
+  .heroClip .container > .leftPane {
+    height: auto;
+  }
+
+  .heroClip .container > .rightPane {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+}
+
+/* Wide screens: the console panel appears with the About part, so only
+   that part keeps a 250px column free on the right for it. */
+@media (min-width: 1100px) {
+  .aboutEmbedded {
+    padding-right: 250px;
+    --panel: 250px; /* lets full-width pieces stop at the console panel */
+  }
+
+  /* The About split ignores that column so its middle line stays in the
+     middle of the page; only its right half makes room for the panel. */
+  .aboutEmbedded .aboutSplit {
+    margin-right: -250px;
+  }
+
+  .aboutEmbedded .aboutSplit > :last-child {
+    padding-right: calc(250px + 2rem);
+    padding-left: 2rem;
+  }
+}
+
+/* ---- The intro of the hero ----
+   Everything sits in one centred column: role, name, big headline,
+   sentence and rotating word. On wide screens it is the right half of the
+   split; on phones it is the first screen, above the project cards. */
+.heroClip .heroIntro {
+  position: relative; /* the bug game is laid over it */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 14vh 1.25rem 5rem;
+  text-align: center;
+}
+
+.heroClip .heroKicker {
+  margin: 0;
+  color: #43ee61;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.35rem;
+  text-transform: uppercase;
+}
+
+/* The headline is the main thing: big, white, with one green word. */
+.heroClip .title {
+  margin: 0;
+  color: #ffffff;
+  font-family: Georgia, serif !important;
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-transform: none !important;
+}
+
+.heroClip .title-word {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.heroClip .title-letter {
+  margin: 0;
+  color: #43ee61;
+  text-shadow: 0 0 22px rgba(67, 238, 97, 0.55);
+}
+
+/* The name is a smaller line above the headline. */
+.heroClip .HText {
+  margin: 0;
+}
+
+.heroClip .TextSpan {
+  font-size: 1.9rem;
+}
+
+.heroClip .TextSpan:first-child {
+  font-size: 3rem;
+}
+
+.heroClip .sentence-container {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: normal;
+}
+
+/* The rotating word sits in the column instead of floating on the pane. */
+.heroClip .rotatingText {
+  margin: 0;
+  justify-content: center;
+}
+
+.heroClip .rotatingText-content {
+  position: relative;
+  right: auto;
+  width: min(22rem, 80vw);
+  height: 5.2rem;
+}
+
+@media (min-width: 768px) {
+  .heroClip .heroIntro {
+    height: 100vh;
+    padding: 12vh 5.5rem 12vh 3rem; /* nav bar on top, contact icons on the right */
+  }
+}
+
+/* Tablets: each half is narrow, so the intro keeps less side padding. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .heroClip .heroIntro {
+    padding: 12vh 4rem 12vh 1.25rem;
+  }
+
+  .heroClip .TextSpan {
+    font-size: 1.5rem;
+  }
+
+  .heroClip .TextSpan:first-child {
+    font-size: 2.4rem;
+  }
+}
+
+/* Phones: the tools wheel is too big to circle a small screen. */
+@media (max-width: 767px) {
+  .heroClip .FerrisWheel {
+    display: none;
+  }
+}
+
+/* With a real mouse, the glowing bug (CursorGlow) replaces the arrow. */
+@media (hover: hover) and (pointer: fine) {
+  .homePage,
+  .homePage * {
+    cursor: none;
+  }
+}
+
+/* Below 1100px the section tabs sit along the bottom of the screen, so the
+   page and the project cards leave room for them. */
+@media (max-width: 1099px) {
+  .homePage {
+    padding-bottom: 2.6rem;
+  }
+}
