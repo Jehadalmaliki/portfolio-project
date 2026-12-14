@@ -4,6 +4,7 @@ import './SplitScreenOverride.styles.css'
 import SplitScreen from "../../../SplitScreen/SplitScreen";
 import { ErrorBoundary } from "../../../SplitScreen/ErrorBoundary";
 import ProjectStack from "../ProjectStack";
+import BugHunt from "../BugHunt";
 import FerrisWheel from "../FerrisWheel";
 import Title from "../Title";
 import HText from "../HeadlineText";
@@ -40,19 +41,15 @@ export function SplitScreenOverride() {
               style={{ background:'#031c07'}}
               initial={{ opacity: 0.7 }}
               animate={{ opacity: 1, x: 0 }}
-              className= "leftPane"
+              className="leftPane heroIntro"
             >
-              {" "}
-              <Title />
+              <p className="heroKicker">QA Lead · SDET</p>
               <HText />
+              <Title />
               <Content />
-
+              <SubTite/>
               <ContactTRL/>
-        
               <FerrisWheel />
-  
-        
-  
             </motion.div>
           }
           right={
@@ -82,20 +79,18 @@ export function SplitScreenOverride() {
           }
           right={
             <motion.div
-              style={{ marginRight: "10px", opacity: 0 }}
+              style={{ opacity: 0 }}
               initial={{ x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
+              className="heroIntro"
             >
-      
-              <Title />
-        
+              <p className="heroKicker">QA Lead · SDET</p>
               <HText />
-      
+              <Title />
               <Content />
-              
               <SubTite/>
-          
+              <BugHunt />
               <Contact/>
            
               <FerrisWheel />

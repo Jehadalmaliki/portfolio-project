@@ -11,7 +11,7 @@ export const sections = [
   {
     id: "about",
     label: "about.section",
-    code: ["qa.mentored = 10;", 'qa.regression -= "90%";', "qa.bugsFiled += 127;"],
+    code: ["qa.mentored = 10;", 'qa.regression -= "90%";', "qa.bugsFiled += 1234;"],
   },
   {
     id: "what-i-do",
