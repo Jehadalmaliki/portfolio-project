@@ -30,7 +30,7 @@ export const About = ({ embedded = false }) => {
     else if (!embedded) window.scrollTo(0, 0);
   }, [hash, embedded]);
 
-  // Contact (and the green line above it) appear only once Experience has
+  // Contact appears only once Experience has
   // been shown completely. It stays shown after that.
   const [experienceDone, setExperienceDone] = useState(false);
   const finishExperience = useCallback(() => setExperienceDone(true), []);
@@ -74,16 +74,6 @@ export const About = ({ embedded = false }) => {
         <WorkZoom />
 
         <Experience onComplete={finishExperience} />
-
-        {/* Green line between Experience and Contact; it draws itself when
-            Experience is complete. */}
-        <div className={styles.betweenLine} aria-hidden="true">
-          <motion.span
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: experienceDone ? 1 : 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-          />
-        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 60 }}
