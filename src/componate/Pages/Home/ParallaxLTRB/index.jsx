@@ -79,7 +79,7 @@ const ReactspringB = () => {
           />
           <ParallaxLayer className={styles.textOverlay} offset={1} speed={1}>
           <span className={styles.text}>
-              <p>FiveStore project </p> |
+              <p>FiftyStore project </p> |
               <a href="https://fiftystore.vercel.app/" target="_blank" rel="noopener noreferrer">
                 Demo
               </a>
@@ -108,7 +108,7 @@ const ReactspringB = () => {
 
           <ParallaxLayer className={styles.textOverlay} offset={2} speed={2}>
           <span className={styles.text}>
-              <p> MIdLab project </p> |
+              <p> Mad Libs project </p> |
               <a href="https://202212-giz-ye-few.github.io/mad-libs-tech-titans/" target="_blank" rel="noopener noreferrer">
                 Demo
               </a>

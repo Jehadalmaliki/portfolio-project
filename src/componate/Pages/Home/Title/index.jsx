@@ -16,7 +16,14 @@ const Title = () => {
         transition={{ duration: 1, delay: 0.5 }}
         className='title-word'
       >
-        Hello,
+        I&nbsp;
+        <motion.span
+          whileHover={{ scale: 1.2 }}
+          className='title-letter'
+        >
+          break
+        </motion.span>
+        &nbsp;software
       </motion.span>
       <motion.span
         initial={{ opacity: 0, y: 100 }}
@@ -24,13 +31,7 @@ const Title = () => {
         transition={{ duration: 1, delay: 0.75 }}
         className='title-word'
       >
-        <motion.span
-          whileHover={{ scale: 1.2 }}
-          className='title-letter'
-        >
-          W
-        </motion.span>
-        orld! 
+        before users do.
       </motion.span>
     </motion.div>
     

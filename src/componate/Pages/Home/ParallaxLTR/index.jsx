@@ -189,7 +189,7 @@ const Reactspring = () => {
           <ParallaxLayer className={styles.textOverlay} offset={5.2} speed={1}>
            
             <span className={styles.text}>
-              <p> MIdLab project </p> |
+              <p> Mad Libs project </p> |
               <a href="https://202212-giz-ye-few.github.io/mad-libs-tech-titans/" target="_blank" rel="noopener noreferrer">
                 Demo
               </a>

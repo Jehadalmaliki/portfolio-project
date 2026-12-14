@@ -3,8 +3,6 @@ import { motion, useTransform } from "framer-motion";
 import './SplitScreenOverride.styles.css'
 import SplitScreen from "../../../SplitScreen/SplitScreen";
 import { ErrorBoundary } from "../../../SplitScreen/ErrorBoundary";
-import { NavbarLft } from "../../../LTR/NavbarLTR/NavbarLtr";
-import { Navbar } from "../../../RTL/NavbarRTL/NavbarRtl";
 import ProjectStack from "../ProjectStack";
 import FerrisWheel from "../FerrisWheel";
 import Title from "../Title";
@@ -45,7 +43,6 @@ export function SplitScreenOverride() {
               className= "leftPane"
             >
               {" "}
-              <Navbar />
               <Title />
               <HText />
               <Content />
@@ -66,7 +63,6 @@ export function SplitScreenOverride() {
             >
                
                <ProjectStack />
-              <NavbarLft />
             </motion.div>
           }
         />
@@ -82,7 +78,6 @@ export function SplitScreenOverride() {
               className= "leftPane"
             >
               <ProjectStack />
-              <NavbarLft />
             </motion.div>
           }
           right={
@@ -92,8 +87,6 @@ export function SplitScreenOverride() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
             >
-      
-              <Navbar />
       
               <Title />
         
