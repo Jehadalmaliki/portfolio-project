@@ -1,52 +1,45 @@
 import React from 'react';
 import './styles.css';
 import { motion } from 'framer-motion';
-import reactJsIcon from '../../../../assets/tech-icons/react-js.svg';
-import laravelIcon from '../../../../assets/tech-icons/laravel.svg';
-import cssIcon from '../../../../assets/tech-icons/css.svg';
-import firebaseIcon from '../../../../assets/tech-icons/firebase.svg';
+import k6Icon from '../../../../assets/tech-icons/k6.svg';
+import postmanIcon from '../../../../assets/tech-icons/postman.svg';
+import jiraIcon from '../../../../assets/tech-icons/jira.svg';
+import posthogIcon from '../../../../assets/tech-icons/posthog.svg';
+import githubActionsIcon from '../../../../assets/tech-icons/githubactions.svg';
+import linearIcon from '../../../../assets/tech-icons/linear.svg';
 import gitIcon from '../../../../assets/tech-icons/git.svg';
-import htmlIcon from '../../../../assets/tech-icons/html.svg';
 import javascriptIcon from '../../../../assets/tech-icons/javascript.svg';
-import mongodbIcon from '../../../../assets/tech-icons/mongodb.svg';
-import mysqlIcon from '../../../../assets/tech-icons/mysql.svg';
-import nodejsIcon from '../../../../assets/tech-icons/node-js.svg';
-import phpIcon from '../../../../assets/tech-icons/php.svg';
-import tailwindcssIcon from '../../../../assets/tech-icons/tailwindcss.svg';
 function FerrisWheel() {
   const ferrisOfTechs = [
-    reactJsIcon,
-    laravelIcon,
-    cssIcon,
-    firebaseIcon,
-    gitIcon,
-    htmlIcon,
-    javascriptIcon,
-    mongodbIcon,
-    mysqlIcon,
-    nodejsIcon,
-    phpIcon,
-    tailwindcssIcon ,
-
+    { name: 'k6', icon: k6Icon },
+    { name: 'Postman', icon: postmanIcon },
+    { name: 'Jira', icon: jiraIcon },
+    { name: 'PostHog', icon: posthogIcon },
+    { name: 'GitHub Actions', icon: githubActionsIcon },
+    { name: 'Linear', icon: linearIcon },
+    { name: 'Git', icon: gitIcon },
+    { name: 'JavaScript', icon: javascriptIcon },
   ];
 
   return (
-    <div className="FerrisWheel" >
+    <div className="FerrisWheel " >
       {ferrisOfTechs.map((tech, index) => (
         <motion.div
           className="ferris-wheel-techs"
-          key={index + 1}
+          key={tech.name}
           initial="initial"
           animate={['animate', 'initialHide']}
           variants={{
             initial: {
               opacity: 0,
+             
             },
             initialHide: {
               opacity: 1,
               transition: {
                 delay: index + 1,
               },
+            
             },
             animate: {
               rotate: -360,
@@ -55,6 +48,7 @@ function FerrisWheel() {
                 repeat: Infinity,
                 delay: index + 1,
                 ease: 'linear',
+               
               },
             },
           }}
@@ -63,8 +57,8 @@ function FerrisWheel() {
           <div className="image-parent">
             <img
               className="tech-icon"
-              src={tech}
-              alt={tech}
+              src={tech.icon}
+              alt={tech.name}
             />
           </div>
         </motion.div>

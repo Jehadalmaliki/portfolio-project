@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import  "./NavbarRtl.styles.css";
+import { scrollToSection } from "../../Pages/Home/SectionTabs/sections";
 export function Navbar() {
   const [hovered, setHovered] = useState(null);
 
@@ -24,7 +25,8 @@ export function Navbar() {
           onMouseLeave={() => handleMouseLeave()}
         >
           <Link
-            to="#"
+            to="/#work"
+            onClick={() => scrollToSection("work")}
             className="a"
           >
    Works
@@ -38,7 +40,8 @@ export function Navbar() {
           onMouseLeave={() => handleMouseLeave()}
         >
           <Link
-            to="#"
+            to="/#about"
+            onClick={() => scrollToSection("about")}
             className="a"
           >
      About
