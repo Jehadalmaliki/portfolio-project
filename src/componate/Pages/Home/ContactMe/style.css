@@ -8,7 +8,7 @@
     
   }
   .icon-container a:hover {
-    background-color: #1d1c1c;
+    background-color: var(--c-bg-raised);
   }
   
   .icon-image {
