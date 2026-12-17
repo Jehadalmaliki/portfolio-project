@@ -8,6 +8,8 @@ import {
 } from "framer-motion";
 import styles from "./styles.module.css";
 import { work } from "../../../data/profile";
+import { useTheme } from "../../../theme/theme";
+import { useData, useT } from "../../../i18n";
 
 // The pinned zoom needs a wide and tall enough window to fit all the cards.
 const ROOMY = "(min-width: 1000px) and (min-height: 700px)";
@@ -26,11 +28,13 @@ function useRoomyScreen() {
 
 // A work card as plain content.
 function PlainCard({ item }) {
+  const t = useT();
   return (
     <article className={styles.card}>
       <p className={styles.where}>{item.where}</p>
       <h3>{item.title}</h3>
       <p>{item.text}</p>
+      <a href={`#case-${item.caseStudy}`}>{t.inspect(item.where)}</a>
     </article>
   );
 }
@@ -40,7 +44,13 @@ const PART = 1 / COUNT; // share of the scroll that belongs to one item
 const pad = (n) => String(n).padStart(2, "0");
 
 // One accent colour per item; the box shifts from one to the next.
-const ACCENTS = ["#43ee61", "#3ee6c8", "#5ab8ff", "#c9f23c", "#ffb84a"];
+// These are set in code (not theme.css) because the colour is animated
+// from one to the next, which needs real colour values.
+const ACCENTS = {
+  dark: ["#43ee61", "#3ee6c8", "#56b4e9", "#f0e442", "#e69f00"],
+  light: ["#443983", "#31688e", "#1f8a80", "#8a3fb5", "#8a7a00"],
+  pink: ["#c2185b", "#7b3fa0", "#31688e", "#1f8a80", "#c2570a"],
+};
 
 // How the box itself moves with the scroll. It grows in at the start, and
 // at every change of item it pulls back and tilts to one side, then swings
@@ -93,6 +103,8 @@ function ZoomText({ item, index, progress }) {
 // out from inside the last, while the box changes colour, pulls back and
 // tilts with every change. After the last item the page moves on. Elsewhere it is a plain grid of all items.
 export default function WorkZoom() {
+  const t = useT();
+  const { work } = useData();
   const wrap = useRef(null);
   const roomy = useRoomyScreen();
   const still = useReducedMotion();
@@ -105,10 +117,11 @@ export default function WorkZoom() {
   });
   const bar = useTransform(scrollYProgress, [0, 1 - PART * 0.85], [0, 1]);
   // The colour reaches each item's accent as that item finishes arriving.
+  const theme = useTheme();
   const accent = useTransform(
     scrollYProgress,
-    ACCENTS.map((_, i) => (i === 0 ? 0 : i * PART + PART * 0.15)),
-    ACCENTS
+    ACCENTS[theme].map((_, i) => (i === 0 ? 0 : i * PART + PART * 0.15)),
+    ACCENTS[theme]
   );
   const boxScale = useTransform(scrollYProgress, BOX_POINTS, BOX_SCALE);
   const boxTilt = useTransform(scrollYProgress, BOX_POINTS, BOX_TILT);
@@ -119,10 +132,10 @@ export default function WorkZoom() {
   if (!zoom) {
     return (
       <section id="work" ref={wrap}>
-        <h2 className={styles.heading}>Selected QA work</h2>
+        <h2 className={styles.heading}>{t.headings.work}</h2>
         <div className={styles.grid}>
-          {work.map((item) => (
-            <PlainCard key={item.title} item={item} />
+          {work.map((item, i) => (
+            <PlainCard key={i} item={item} />
           ))}
         </div>
       </section>
@@ -137,7 +150,7 @@ export default function WorkZoom() {
         <div className={styles.zoomStage}>
           {/* Heading, counter and text sit together as one centred group. */}
           <h2 className={`${styles.heading} ${styles.zoomHeading}`}>
-            Selected QA work
+            {t.headings.work}
           </h2>
           <p className={styles.zoomCount}>
             {pad(active + 1)} / {pad(COUNT)}
@@ -151,7 +164,7 @@ export default function WorkZoom() {
             <div className={styles.zoomClip}>
               {work.map((item, i) => (
                 <ZoomText
-                  key={item.title}
+                  key={i}
                   item={item}
                   index={i}
                   progress={scrollYProgress}
@@ -160,6 +173,9 @@ export default function WorkZoom() {
             </div>
           </motion.div>
           </div>
+          <a className={styles.zoomCaseLink} href={`#case-${work[active].caseStudy}`}>
+            {t.inspect(work[active].where)}
+          </a>
           {/* Thin line that fills as you move through the items. */}
           <span className={styles.zoomTrack} aria-hidden="true">
             <motion.span className={styles.zoomFill} style={{ scaleX: bar }} />

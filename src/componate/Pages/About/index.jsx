@@ -6,8 +6,7 @@ import { useT } from "../../../i18n";
 import AboutIntro from "./AboutIntro";
 import SkillStack from "./SkillStack";
 import QaWords from "./QaWords";
-import Experience from "./Experience";
-import Contact from "./Contact";
+import Outro from "./Outro";
 import WorkZoom from "./WorkZoom";
 import CaseFiles from "./CaseFiles";
 
@@ -72,10 +71,8 @@ export const About = ({ embedded = false }) => {
 
         <CaseFiles />
 
-        <Experience />
-
-        {/* A small card under the Experience history. */}
-        <Contact />
+        {/* Experience and Contact, with the bars of light that close between them. */}
+        <Outro />
 
       </main>
     </div>
