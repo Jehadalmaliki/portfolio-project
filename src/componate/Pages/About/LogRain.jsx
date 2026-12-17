@@ -23,9 +23,10 @@ const COLUMNS = 9;
 // at different speeds, like test logs streaming past. (The "What I do"
 // background is big outlined words moving sideways; this one is different
 // on purpose.) Each column is written twice so the loop is seamless.
-export default function LogRain() {
+// `className` adds to the look, e.g. where the columns fade out.
+export default function LogRain({ className = "" }) {
   return (
-    <div className={styles.rain} aria-hidden="true">
+    <div className={`${styles.rain} ${className}`} aria-hidden="true" dir="ltr">
       {Array.from({ length: COLUMNS }, (_, c) => {
         // Start each column at a different line so they don't match.
         const lines = [...LINES.slice(c * 3 % LINES.length), ...LINES.slice(0, c * 3 % LINES.length)];
