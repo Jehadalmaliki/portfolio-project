@@ -21,7 +21,7 @@ export default function SectionTabs() {
   }, [active]);
 
   return (
-    <nav className={styles.bar} aria-label="Sections" ref={bar}>
+    <nav className={styles.bar} aria-label="Sections" ref={bar} dir="ltr">
       {sections.map((section, i) => (
         <button
           key={section.id}
