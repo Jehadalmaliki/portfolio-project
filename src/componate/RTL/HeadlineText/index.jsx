@@ -3,10 +3,10 @@ import TextSpan from './TextSpan';
 
 import './styles.css'
 export default function HText() {
-    const sentenceH = "Jehad A Almoliki".split("");
+    const sentenceH = "Jehad Almuliki".split("");
 
     return (
-    <dev className='HText'>
+    <div className='HText'>
        
                     {sentenceH.map((letter, index) => {
                         return (
@@ -17,7 +17,7 @@ export default function HText() {
                           
                       )
                     })}
-                </dev>
+                </div>
               
             )
 

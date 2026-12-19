@@ -1,13 +1,13 @@
 .sentence-container {
   font-size: 24px;
   font-weight: bold;
-  color: #9fcaa7;
+  color: var(--c-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   height: auto; /* Change height to auto for responsiveness */
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, "Cairo", monospace;
   margin-inline: 3rem;
 }
 

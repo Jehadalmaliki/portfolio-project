@@ -19,7 +19,7 @@ const Cube = () => {
           transformStyle: "preserve-3d",
           rotateX: 45,
           rotateY: 45,
-          border: "2px solid #43ee61",
+          border: "2px solid var(--c-accent)",
           boxSizing: "border-box",
         }}
         animate={{ rotateX: 360, rotateY: 360 }}
@@ -31,7 +31,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
@@ -41,7 +41,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "rotateY(90deg) translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
@@ -51,7 +51,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "rotateY(180deg) translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
@@ -61,7 +61,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "rotateY(-90deg) translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
@@ -71,7 +71,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "rotateX(90deg) translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
@@ -81,7 +81,7 @@ const Cube = () => {
             height: "20px",
             position: "absolute",
             transform: "rotateX(-90deg) translateZ(10px)",
-            border: "2px solid #43ee61",
+            border: "2px solid var(--c-accent)",
             boxSizing: "border-box",
           }}
         />
