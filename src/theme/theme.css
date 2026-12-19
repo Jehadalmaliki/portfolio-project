@@ -1,0 +1,210 @@
+/* The colours of the site, one set per theme. Every stylesheet uses these
+   variables instead of fixed colours; the theme is chosen with the
+   data-theme attribute on <html> (see theme.js and the ThemeSwitch).
+   The "-rgb" ones are the same colour as three numbers, for see-through
+   versions: rgb(var(--c-accent-rgb) / 0.5). */
+
+/* Dark (the default): green on near-black. The extra colours (blue,
+   yellow, orange, purple) are from the colourblind-safe Okabe-Ito set. */
+:root {
+  color-scheme: dark;
+
+  --c-bg: #031c07;
+  --c-bg-rgb: 3 28 7;
+  --c-bg-deep: #020f04;
+  --c-bg-deep-rgb: 2 15 4;
+  --c-bg-card: #041f09;
+  --c-bg-bar: #062a0c;
+  --c-bg-raised: #0b3a15;
+
+  --c-accent: #43ee61;
+  --c-accent-rgb: 67 238 97;
+  --c-accent-hot: #4fed16;
+  --c-accent-dim: #3f894c;
+  --c-accent-deep: #1f7a34;
+  --c-accent-pale: #bcf1b5;
+  --c-accent-mid: #74c472;
+
+  --c-line: #1d5a2a;
+  --c-line-2: #2c5a35;
+
+  --c-strong: #ffffff;
+  --c-text: #d7e8d9;
+  --c-text-bright: #e3f7e6;
+  --c-text-soft: #a9cdb0;
+  --c-muted: #8fbf97;
+  --c-muted-2: #6fa57a;
+
+  --c-shadow-rgb: 0 0 0;
+
+  --c-red: #ff5d5d;
+  --c-red-rgb: 255 93 93;
+  --c-red-soft: #ff8a8a;
+  --c-on-red: #1a0303;
+  --c-teal: #3ee6c8;
+  --c-teal-rgb: 62 230 200;
+  --c-blue: #56b4e9;
+  --c-yellow: #f0e442;
+  --c-orange: #e69f00;
+  --c-purple: #cc79a7;
+  --c-pink: #ff7ac6;
+  --c-lime: #c9f23c;
+  --c-lime-rgb: 168 240 74;
+
+  /* the project cards in the hero, back to front */
+  --c-card-1: #0e4a1c;
+  --c-card-3: #3a9c48;
+  /* the "What I do" panels: base hue and lightness */
+  --c-hue: 128;
+  --c-stack-light: 9%;
+  /* the big panels (About me numbers, case study headline): their fill,
+     and the glow in their corner */
+  --c-panel: #0b3a15;
+  --c-panel-glow: rgb(67 238 97 / 0.21);
+  /* the About me numbers half */
+  --c-numbers: #0b3a15;
+  /* a band of colour behind "What I do" and "Selected QA work" (light theme) */
+  --c-band: transparent;
+  /* the bars of light over Experience and Contact: the colour at the edge
+     of the screen, and the colour they turn towards their tips */
+  --c-bar-rgb: 67 238 97;
+  --c-bar-tip: #56b4e9;
+}
+
+/* Light: soft lavender, with the indigo of the viridis colour map as the
+   accent and its blue and teal as the extra colours. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --c-bg: #e7e3f8;
+  --c-bg-rgb: 231 227 248;
+  --c-bg-deep: #f5f3fd;
+  --c-bg-deep-rgb: 245 243 253;
+  --c-bg-card: #f8f6ff;
+  --c-bg-bar: #d9d4f0;
+  --c-bg-raised: #cdc7ea;
+
+  --c-accent: #443983;
+  --c-accent-rgb: 68 57 131;
+  --c-accent-hot: #472d7b;
+  --c-accent-dim: #7e77b0;
+  --c-accent-deep: #a9a1d6;
+  --c-accent-pale: #2a1f5c;
+  --c-accent-mid: #31688e;
+
+  --c-line: #b9b2dc;
+  --c-line-2: #a59dcf;
+
+  --c-strong: #1a1033;
+  --c-text: #2b2840;
+  --c-text-bright: #1f1b33;
+  --c-text-soft: #45415c;
+  --c-muted: #544f72;
+  --c-muted-2: #6a6588;
+
+  --c-shadow-rgb: 40 30 80;
+
+  --c-red: #d55e00;
+  --c-red-rgb: 213 94 0;
+  --c-red-soft: #b84f00;
+  --c-on-red: #ffffff;
+  --c-teal: #1f8a80;
+  --c-teal-rgb: 33 145 140;
+  --c-blue: #31688e;
+  --c-yellow: #8a7a00;
+  --c-orange: #d55e00;
+  --c-purple: #6b3fa0;
+  --c-pink: #b5367a;
+  --c-lime: #8a3fb5;
+  --c-lime-rgb: 138 63 181;
+
+  --c-card-1: #c9c3ea;
+  --c-card-3: #8f88c9;
+  --c-hue: 250;
+  --c-stack-light: 82%;
+  --c-panel: #cdc7ea;
+  --c-panel-glow: rgb(68 57 131 / 0.21);
+  --c-numbers: #cdc7ea;
+  --c-band: transparent;
+  /* a brighter violet than the accent, turning to the teal and green of
+     the viridis map, so the bars are colourful and not a heavy dark block */
+  --c-bar-rgb: 124 104 224;
+  --c-bar-tip: #2fb7a0;
+}
+
+/* Pink: soft blush pink, with a deep rose as the accent and dark plum
+   text. Built like the light theme, in pink. */
+:root[data-theme="pink"] {
+  color-scheme: light;
+
+  --c-bg: #fde4ee;
+  --c-bg-rgb: 253 228 238;
+  --c-bg-deep: #fff5f9;
+  --c-bg-deep-rgb: 255 245 249;
+  --c-bg-card: #fff7fa;
+  --c-bg-bar: #f9d3e2;
+  --c-bg-raised: #f6c3d8;
+
+  --c-accent: #c2185b;
+  --c-accent-rgb: 194 24 91;
+  --c-accent-hot: #ad1457;
+  --c-accent-dim: #d76a98;
+  --c-accent-deep: #eba4c3;
+  --c-accent-pale: #6d0f36;
+  --c-accent-mid: #d6437f;
+
+  --c-line: #efb3cc;
+  --c-line-2: #e39cba;
+
+  --c-strong: #3a0a20;
+  --c-text: #4a1a2e;
+  --c-text-bright: #3a0f24;
+  --c-text-soft: #633048;
+  --c-muted: #7a4a5f;
+  --c-muted-2: #8f6276;
+
+  --c-shadow-rgb: 120 30 70;
+
+  --c-red: #d55e00;
+  --c-red-rgb: 213 94 0;
+  --c-red-soft: #b84f00;
+  --c-on-red: #ffffff;
+  --c-teal: #1f8a80;
+  --c-teal-rgb: 33 145 140;
+  --c-blue: #31688e;
+  --c-yellow: #8a6a00;
+  --c-orange: #c2570a;
+  --c-purple: #7b3fa0;
+  --c-pink: #ad1457;
+  --c-lime: #7b3fa0;
+  --c-lime-rgb: 123 63 160;
+
+  --c-card-1: #f9cfe0;
+  --c-card-3: #e07aa6;
+  --c-hue: 335;
+  --c-stack-light: 86%;
+  --c-panel: #f6c3d8;
+  --c-panel-glow: rgb(194 24 91 / 0.18);
+  --c-numbers: #f6c3d8;
+  --c-band: transparent;
+  /* a bright rose turning to soft violet */
+  --c-bar-rgb: 236 72 138;
+  --c-bar-tip: #a06be0;
+}
+
+body {
+  background: var(--c-bg);
+}
+
+/* ---- Arabic ---- */
+/* Arabic letters join up; spacing them out breaks the words apart. */
+:root[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Arabic text uses Cairo everywhere, except inside the pieces that stay
+   left-to-right because they show code (console, terminal windows, file
+   names): those keep the monospace font. */
+:root[lang="ar"] *:not([dir="ltr"], [dir="ltr"] *) {
+  font-family: "Cairo", "Courier New", Courier, sans-serif !important;
+}
