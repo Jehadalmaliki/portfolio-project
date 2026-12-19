@@ -24,6 +24,16 @@ export const sections = [
     code: ["while (bugs.exist()) {", "  qa.find();", "  qa.report();", "  qa.retest();", "}"],
   },
   {
+    id: "case-files",
+    label: "cases.section",
+    code: [
+      'cases.open("fastn");',
+      'regression.time -= "90%";',
+      'cases.open("highbase");',
+      "qa.firstHire = true;",
+    ],
+  },
+  {
     id: "experience",
     label: "experience.section",
     code: ["release.ship({", "  tested: true,", "  by: qa.name,", "});"],
@@ -37,7 +47,20 @@ export const sections = [
 
 export function scrollToSection(id) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth" });
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  // The section is not on the page yet (Contact waits until the Experience
+  // history has been shown). Go to the end of the page, which completes
+  // Experience, then carry on to the section once it appears.
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+  let tries = 0;
+  const wait = setInterval(() => {
+    const late = document.getElementById(id);
+    if (late) late.scrollIntoView({ behavior: "smooth" });
+    if (late || ++tries > 40) clearInterval(wait);
+  }, 150);
 }
 
 // Index of the section currently on screen (the last one whose top has
