@@ -3,7 +3,7 @@ export const styles = {
       display: "inline-block",
       fontSize: "1.5rem",
       fontWeight: "bold",
-      color: "#43ee61",
+      color: "var(--c-accent)",
       textShadow: "1px 1px #000",
       transformStyle: "preserve-3d",
       marginBottom: "10rem",

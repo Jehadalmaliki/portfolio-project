@@ -10,22 +10,22 @@
   .TextSpan {
     display: inline-block;
     font-size: 3rem;
-    color: #4fed16;
+    color: var(--c-accent-hot);
     letter-spacing: 0.2rem;
-    font-family: cursive !important;
+    font-family: cursive, "Cairo" !important;
 
   }
   
   .TextSpan:first-child {
     font-size: 5rem;
     text-shadow: 1px 1px #000;
-    color: rgb(56, 157, 69);
+    color: var(--c-accent-dim);
     font-family:  cursive !important;
 
   }
   
   .TextSpan:hover::first-letter {
-    color: rgb(246, 245, 240);
+    color: var(--c-strong);
   }
   
   .title-line {

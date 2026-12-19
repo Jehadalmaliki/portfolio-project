@@ -1,12 +1,15 @@
 import React from 'react'
 import TextSpan from './TextSpan';
+import { useLang, useT } from "../../../../i18n";
 
 import './styles.css'
 export default function HText() {
-    const sentenceH = "Jehad A Almoliki".split("");
+    const { name } = useT().hero;
+    // Arabic letters join up, so the Arabic name stays in one piece.
+    const sentenceH = useLang() === "ar" ? [name] : name.split("");
 
     return (
-    <dev className='HText'>
+    <div className='HText'>
        
                     {sentenceH.map((letter, index) => {
                         return (
@@ -17,7 +20,7 @@ export default function HText() {
                           
                       )
                     })}
-                </dev>
+                </div>
               
             )
 

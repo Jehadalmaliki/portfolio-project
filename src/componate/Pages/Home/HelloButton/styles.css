@@ -16,16 +16,16 @@ justify-content: center;
   outline: none;
   overflow: hidden;
   position: relative;
-  color: #bcf1b5;
+  color: var(--c-accent-pale);
   font-weight: 700;
   font-size: 15px;
   background-color: transparent;
-  border: 1px solid #74c472;
+  border: 1px solid var(--c-accent-mid);
   padding: 17px 10px;
   margin: 0 auto;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+  box-shadow: 0 5px 15px rgb(var(--c-shadow-rgb) / 0.20);
   border-radius: 2px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, "Cairo", monospace;
   letter-spacing: 0.1rem;
 }
 
@@ -41,7 +41,7 @@ justify-content: center;
   top: 0;
   height: 300%;
   width: 100%;
-  background: #74c472;
+  background: var(--c-accent-mid);
   -webkit-transition: all .5s ease-in-out;
   transition: all .5s ease-in-out;
   -webkit-transform: translateX(-98%) translateY(-25%) rotate(45deg);
@@ -67,7 +67,7 @@ justify-content: center;
     .button_container {
       margin: 0rem auto;
       max-width: 500px;
-      border-bottom: 2px solid #bcf1b5;
+      border-bottom: 2px solid var(--c-accent-pale);
       }
       .btn {
         font-size: 12px;
