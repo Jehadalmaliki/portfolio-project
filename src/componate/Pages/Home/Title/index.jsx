@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import './styles.css';
+import { useT } from "../../../../i18n";
 
 const Title = () => {
+  const { title } = useT().hero;
   return (
-    <motion.div
+    <motion.h1
       initial={{ opacity: 0, y: -100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.5 }}
@@ -16,14 +18,14 @@ const Title = () => {
         transition={{ duration: 1, delay: 0.5 }}
         className='title-word'
       >
-        I&nbsp;
+        {title.pre && <>{title.pre}&nbsp;</>}
         <motion.span
           whileHover={{ scale: 1.2 }}
           className='title-letter'
         >
-          break
+          {title.word}
         </motion.span>
-        &nbsp;software
+        &nbsp;{title.post}
       </motion.span>
       <motion.span
         initial={{ opacity: 0, y: 100 }}
@@ -31,9 +33,9 @@ const Title = () => {
         transition={{ duration: 1, delay: 0.75 }}
         className='title-word'
       >
-        before users do.
+        {title.line2}
       </motion.span>
-    </motion.div>
+    </motion.h1>
     
   );
 };

@@ -1,17 +1,19 @@
 import React from 'react'
 import './styles.css';
+import { useT } from "../../../../i18n";
 function SubTite() {
+  const { subtitleLead, adjectives } = useT().hero;
   return (
     <div>
         <div className="rotatingText">
   <div className="rotatingText-content">
     <p className="rotatingText-description">
-      I make sure your product is&hellip;
+      {subtitleLead}
     </p>
 
-    <h2 className="rotatingText-adjective">tested</h2>
-    <h2 className="rotatingText-adjective">reliable</h2>
-    <h2 className="rotatingText-adjective">shippable</h2>
+    {adjectives.map((word) => (
+      <h2 className="rotatingText-adjective" key={word}>{word}</h2>
+    ))}
   </div>
 </div>
     </div>
