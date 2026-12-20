@@ -1,12 +1,12 @@
 import React from 'react'
 import './AnimatedSentence.css';
 import { motion } from "framer-motion";
-
-const sentence =
-  "I build test automation, lead QA teams and decide when a release is ready to ship.";
+import { useLang, useT } from "../../../../i18n";
 
 function Content() {
-  // Letters appear one by one. They are grouped by word so that a line
+  const lang = useLang();
+  const { sentence } = useT().hero;
+  // Letters appear one by one (whole words in Arabic). They are grouped by word so that a line
   // can only break between words, never in the middle of one.
   let position = 0;
   const words = sentence.split(" ").map((word) => {
@@ -19,7 +19,8 @@ function Content() {
     <div className="sentence-container">
       {words.map(({ word, start }, w) => (
         <span className="sentence-word" key={w}>
-          {word.split("").map((letter, i) => (
+          {/* Arabic letters join up, so an Arabic word stays in one piece. */}
+          {(lang === "ar" ? [word] : word.split("")).map((letter, i) => (
             <motion.span
               key={i}
               initial={{ opacity: 0, y: 20 }}

@@ -85,12 +85,12 @@ export default function CursorGlow() {
           transition={{ duration: 0.2 }}
         >
           <svg viewBox="0 0 32 32" width="30" height="30">
-            <g fill="none" stroke="#43ee61" strokeWidth="2" strokeLinecap="round">
+            <g fill="none" stroke="var(--c-accent)" strokeWidth="2" strokeLinecap="round">
               <path d="M12 7 9 3M20 7l3-4M9 14H4M9 19H3M10 24l-4 3M23 14h5M23 19h6M22 24l4 3" />
             </g>
-            <circle cx="16" cy="8.5" r="4" fill="#43ee61" />
-            <ellipse cx="16" cy="19" rx="7.5" ry="9" fill="#43ee61" />
-            <path d="M16 11v17M9.5 16h13M9.5 22h13" stroke="#031c07" strokeWidth="1.5" fill="none" />
+            <circle cx="16" cy="8.5" r="4" fill="var(--c-accent)" />
+            <ellipse cx="16" cy="19" rx="7.5" ry="9" fill="var(--c-accent)" />
+            <path d="M16 11v17M9.5 16h13M9.5 22h13" stroke="var(--c-bg)" strokeWidth="1.5" fill="none" />
           </svg>
         </motion.div>
       </motion.div>
