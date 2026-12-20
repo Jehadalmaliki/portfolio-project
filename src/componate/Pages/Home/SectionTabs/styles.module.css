@@ -7,9 +7,9 @@
   display: flex;
   overflow-x: auto;
   scrollbar-width: none;
-  background: rgba(3, 28, 7, 0.85);
+  background: rgb(var(--c-bg-rgb) / 0.85);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid #1d5a2a;
+  border-bottom: 1px solid var(--c-line);
 }
 
 .bar::-webkit-scrollbar {
@@ -22,8 +22,8 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  color: #3f7a4a;
-  font-family: "Courier New", Courier, monospace;
+  color: var(--c-accent-dim);
+  font-family: "Courier New", Courier, "Cairo", monospace;
   font-size: 0.85rem;
   font-weight: bold;
   cursor: pointer;
@@ -32,17 +32,17 @@
 
 .tab:hover,
 .tab:focus-visible {
-  color: #d7e8d9;
+  color: var(--c-text);
 }
 
 .passed {
-  color: #8fbf97;
+  color: var(--c-muted);
 }
 
 .active {
-  color: #43ee61;
-  border-bottom-color: #43ee61;
-  background: rgba(67, 238, 97, 0.08);
+  color: var(--c-accent);
+  border-bottom-color: var(--c-accent);
+  background: rgb(var(--c-accent-rgb) / 0.08);
 }
 
 /* Small screens only, at the bottom so it doesn't cover the logo bar.
@@ -51,7 +51,7 @@
   top: auto;
   bottom: 0;
   border-bottom: 0;
-  border-top: 1px solid #1d5a2a;
+  border-top: 1px solid var(--c-line);
 }
 
 @media (min-width: 1100px) {

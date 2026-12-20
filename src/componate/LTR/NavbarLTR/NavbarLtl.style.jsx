@@ -3,7 +3,7 @@ export const NavbarLtlstyles = {
       display: "flex", 
       height: "10vh",
       padding: "0",
-      borderBottom: "2px solid #43ee61",
+      borderBottom: "2px solid var(--c-accent)",
       margin:"0",
       position: "fixed", 
       top: 0,
@@ -24,14 +24,14 @@ export const NavbarLtlstyles = {
       
     },
     liHover: {
-      borderBottomColor: "#43ee61",
+      borderBottomColor: "var(--c-accent)",
         textTransform: "uppercase",
     },
     a: {
        
    
         height: "50%",
-        color: "#43ee61",
+        color: "var(--c-accent)",
         textDecoration: "none",
         position: "relative",
         fontSize: "1.3rem",
@@ -46,7 +46,7 @@ export const NavbarLtlstyles = {
         alignItems: "center",
         height: "50%",
         margin:"0.1rem 0.5rem",
-        color: "#43ee61",
+        color: "var(--c-accent)",
         textDecoration: "none",
         position: "relative",
         fontSize: "1.2rem",
@@ -54,7 +54,7 @@ export const NavbarLtlstyles = {
         borderRadius: "50%",
         padding: "0.5rem 0.5rem",
         transition: "all 0.2s ease",
-        borderColor: "#43ee61",
+        borderColor: "var(--c-accent)",
        
       },
       aBefore: {

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { motion, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import './SplitScreenOverride.styles.css'
 import SplitScreen from "../../../SplitScreen/SplitScreen";
 import { ErrorBoundary } from "../../../SplitScreen/ErrorBoundary";
@@ -9,13 +9,13 @@ import FerrisWheel from "../FerrisWheel";
 import Title from "../Title";
 import HText from "../HeadlineText";
 import Content from "../Content";
-import HelloButton from "../HelloButton";
 import Contact from "../ContactMe";
 import ContactTRL from "../ContactMeTRL";
 import SubTite from "../SubTitle";
-import Cube from "../../../RTL/3DText/Cube";
+import { useT } from "../../../../i18n";
 
 export function SplitScreenOverride() {
+  const t = useT();
   const [isSmallScreen, setIsSmallScreen] = React.useState(false);
 
   React.useEffect(() => {
@@ -38,12 +38,12 @@ export function SplitScreenOverride() {
           direction="column"
           left={
             <motion.div
-              style={{ background:'#031c07'}}
+              style={{ background:'var(--c-bg)'}}
               initial={{ opacity: 0.7 }}
               animate={{ opacity: 1, x: 0 }}
               className="leftPane heroIntro"
             >
-              <p className="heroKicker">QA Lead · SDET</p>
+              <p className="heroKicker">{t.hero.kicker}</p>
               <HText />
               <Title />
               <Content />
@@ -54,7 +54,7 @@ export function SplitScreenOverride() {
           }
           right={
             <motion.div
-              style={{ opacity: 0,background:'#43ee61'}}
+              style={{ opacity: 0,background:'var(--c-accent)'}}
               animate={{ opacity: 1 }}
               className="rightPane"
             >
@@ -85,7 +85,7 @@ export function SplitScreenOverride() {
               transition={{ duration: 1 }}
               className="heroIntro"
             >
-              <p className="heroKicker">QA Lead · SDET</p>
+              <p className="heroKicker">{t.hero.kicker}</p>
               <HText />
               <Title />
               <Content />

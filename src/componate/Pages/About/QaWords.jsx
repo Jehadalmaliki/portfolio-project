@@ -13,7 +13,7 @@ const ROWS = [
 // `reverse` flips every row, so two sections can move against each other.
 export default function QaWords({ reverse = false }) {
   return (
-    <div className={styles.words} aria-hidden="true">
+    <div className={styles.words} aria-hidden="true" dir="ltr">
       {ROWS.map((row, r) => (
         <div
           key={r}

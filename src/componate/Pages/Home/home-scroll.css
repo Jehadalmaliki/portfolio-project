@@ -67,8 +67,8 @@
 
 .heroClip .heroKicker {
   margin: 0;
-  color: #43ee61;
-  font-family: "Courier New", Courier, monospace;
+  color: var(--c-accent);
+  font-family: "Courier New", Courier, "Cairo", monospace;
   font-size: 0.9rem;
   letter-spacing: 0.35rem;
   text-transform: uppercase;
@@ -77,8 +77,8 @@
 /* The headline is the main thing: big, white, with one green word. */
 .heroClip .title {
   margin: 0;
-  color: #ffffff;
-  font-family: Georgia, serif !important;
+  color: var(--c-strong);
+  font-family: Georgia, "Cairo", serif !important;
   font-size: clamp(2rem, 3.8vw, 3.8rem);
   font-weight: 700;
   letter-spacing: 0;
@@ -93,8 +93,8 @@
 
 .heroClip .title-letter {
   margin: 0;
-  color: #43ee61;
-  text-shadow: 0 0 22px rgba(67, 238, 97, 0.55);
+  color: var(--c-accent);
+  text-shadow: 0 0 22px rgb(var(--c-accent-rgb) / 0.55);
 }
 
 /* The name is a smaller line above the headline. */
@@ -172,5 +172,31 @@
 @media (max-width: 1099px) {
   .homePage {
     padding-bottom: 2.6rem;
+  }
+}
+
+/* ---- Arabic (right to left) ----
+   The hero keeps its two halves where they are (project cards on the left,
+   intro on the right): its fixed pieces, such as the icons and the bug game,
+   are placed for that layout. Only the text inside reads right to left. */
+[dir="rtl"] .heroClip {
+  direction: ltr;
+}
+
+[dir="rtl"] .heroClip .heroIntro {
+  direction: rtl;
+}
+
+/* The About split is mirrored in Arabic: the text half is the one on the
+   right, next to the console panel, so it is the one that makes room. */
+@media (min-width: 1100px) {
+  [dir="rtl"] .aboutEmbedded .aboutSplit > :last-child {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  [dir="rtl"] .aboutEmbedded .aboutSplit > div:not(:last-child) {
+    padding-right: calc(250px + 2rem);
+    padding-left: 2rem;
   }
 }

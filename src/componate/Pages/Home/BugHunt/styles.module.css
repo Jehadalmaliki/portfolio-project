@@ -23,9 +23,9 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #a8f04a;
+  color: var(--c-lime);
   pointer-events: auto;
-  filter: drop-shadow(0 0 6px rgba(168, 240, 74, 0.6));
+  filter: drop-shadow(0 0 6px rgb(var(--c-lime-rgb) / 0.6));
 }
 
 .bug svg {
@@ -50,8 +50,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid #43ee61;
-  background: rgba(67, 238, 97, 0.25);
+  border: 2px solid var(--c-accent);
+  background: rgb(var(--c-accent-rgb) / 0.25);
 }
 
 .fixed {
@@ -60,11 +60,11 @@
   left: 0;
   transform: translateX(-50%);
   padding: 0.15rem 0.6rem;
-  border: 1px solid #43ee61;
+  border: 1px solid var(--c-accent);
   border-radius: 1rem;
-  background: #031c07;
-  color: #43ee61;
-  font-family: "Courier New", Courier, monospace;
+  background: var(--c-bg);
+  color: var(--c-accent);
+  font-family: "Courier New", Courier, "Cairo", monospace;
   font-size: 0.8rem;
   font-weight: bold;
   white-space: nowrap;
@@ -76,14 +76,14 @@
   left: 1.5rem;
   bottom: 1.25rem;
   margin: 0;
-  color: #ff5d5d;
-  font-family: "Courier New", Courier, monospace;
+  color: var(--c-red);
+  font-family: "Courier New", Courier, "Cairo", monospace;
   font-size: 0.8rem;
   letter-spacing: 0.05rem;
 }
 
 .clear {
-  color: #43ee61;
+  color: var(--c-accent);
 }
 
 .score span {

@@ -1,0 +1,83 @@
+.switch {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  direction: ltr; /* same place and order in both languages */
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--c-line);
+  border-radius: 2rem;
+  background: rgb(var(--c-bg-deep-rgb) / 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Narrower screens have the section tabs along the bottom edge. */
+@media (max-width: 1099px) {
+  .switch {
+    bottom: 3.4rem;
+  }
+}
+
+/* Each swatch shows its own theme: background on the left, accent on the right. */
+.swatch {
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swatch:hover,
+.swatch:focus-visible {
+  transform: scale(1.15);
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--c-bg-deep), 0 0 0 4px var(--c-accent);
+}
+
+.dark {
+  background: linear-gradient(90deg, #031c07 50%, #43ee61 50%);
+}
+
+.light {
+  background: linear-gradient(90deg, #e7e3f8 50%, #443983 50%);
+}
+
+.pink {
+  background: linear-gradient(90deg, #fde4ee 50%, #c2185b 50%);
+}
+
+/* The language button: a circle a little bigger than the swatches, in the
+   theme's accent colour, with the code of the other language (AR / EN). */
+.lang {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--c-accent);
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: var(--c-bg);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lang:hover,
+.lang:focus-visible {
+  transform: scale(1.15);
+  background: var(--c-bg);
+  color: var(--c-accent);
+}

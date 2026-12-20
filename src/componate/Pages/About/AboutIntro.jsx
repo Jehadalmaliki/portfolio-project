@@ -11,6 +11,7 @@ import {
 import styles from "./styles.module.css";
 import FloatingMarks from "./FloatingMarks";
 import { stats } from "../../../data/profile";
+import { useData, useT } from "../../../i18n";
 
 const COMMAND = "npx playwright test career";
 const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
@@ -132,6 +133,8 @@ function useRoomyScreen() {
 // line gets read before the page moves on. On small screens, or with reduced
 // motion, the tests pass by themselves on a timer.
 export default function AboutIntro({ embedded }) {
+  const t = useT();
+  const { stats } = useData();
   const ref = useRef(null);
   const seen = useInView(ref, { amount: 0.35 }); // true each time it is on screen
   const still = useReducedMotion();
@@ -188,6 +191,7 @@ export default function AboutIntro({ embedded }) {
   const running = commandTyped && passed < stats.length;
   const complete = passed === stats.length;
   const drawn = seen ? 1 : 0;
+  const Heading = embedded ? "h2" : "h1";
 
   return (
     // When held, this outer piece is tall: its extra height is the scroll
@@ -229,44 +233,42 @@ export default function AboutIntro({ embedded }) {
       <motion.div className={styles.heroText} variants={fromLeft}>
         <FloatingMarks />
         <motion.p className={styles.kicker} variants={rise}>
-          QA Lead · SDET
+          {t.hero.kicker}
         </motion.p>
-        <h1 className={styles.headline}>
+        <Heading className={styles.headline}>
           <Decode
-            text={embedded ? "About me" : "I break software before users do."}
+            text={embedded ? t.about.heading : t.about.headline}
             start={seen}
           />
-        </h1>
+        </Heading>
         {/* Career path: where I am now and where I came from. */}
         <motion.ul className={styles.path} variants={stagger}>
           <motion.li variants={pop}>
-            <span>now</span> QA Lead @HIGHBASE
+            <span>{t.about.now}</span> {t.about.path[0]}
           </motion.li>
           <motion.li variants={pop}>
-            <span>ex</span> Lead QA @Fastn
+            <span>{t.about.ex}</span> {t.about.path[1]}
           </motion.li>
           <motion.li variants={pop}>
-            <span>ex</span> Full-stack developer
+            <span>{t.about.ex}</span> {t.about.path[2]}
           </motion.li>
         </motion.ul>
         <motion.p className={styles.lead} variants={rise}>
-          I&apos;m a QA Lead &amp; SDET based in Taiz, Yemen.
+          {t.about.lead1}
         </motion.p>
         <motion.p className={styles.lead} variants={rise}>
-          I came to QA from development, and that is my strength: I read the
-          code I test, I build the automation myself, and I lead the team that
-          ships it.
+          {t.about.lead2}
         </motion.p>
       </motion.div>
 
       {/* The numbers, shown as a test run that passes one test at a time. */}
       <motion.div className={styles.heroNumbers} variants={fromRight}>
         <div className={`${styles.report} ${complete ? styles.complete : ""}`}>
-          <p className={styles.reportTitle}>
+          <p className={styles.reportTitle} dir="ltr">
             <span className={styles.dots} aria-hidden="true" />
             career.spec.js
           </p>
-          <p className={styles.command}>
+          <p className={styles.command} dir="ltr">
             $ {COMMAND.slice(0, typed)}
             {!complete && <span className={styles.caret} aria-hidden="true" />}
           </p>
@@ -275,7 +277,7 @@ export default function AboutIntro({ embedded }) {
               const isPassed = i < passed;
               const isRunning = running && i === passed;
               return (
-                <li key={s.label} className={isPassed ? "" : styles.waiting}>
+                <li key={i} className={isPassed ? "" : styles.waiting}>
                   {isPassed ? (
                     <motion.span
                       className={styles.pass}
@@ -294,7 +296,7 @@ export default function AboutIntro({ embedded }) {
                   )}
                   <strong>{isPassed ? <CountUp value={s.value} /> : "··"}</strong>
                   <span className={styles.label}>
-                    {isRunning ? "running…" : s.label}
+                    {isRunning ? t.about.running : s.label}
                   </span>
                   <span className={styles.track} aria-hidden="true">
                     <motion.span
@@ -311,13 +313,13 @@ export default function AboutIntro({ embedded }) {
           <p className={styles.summary}>
             {complete ? (
               <>
-                <strong>{stats.length} passed</strong> · 0 failed
+                <strong>{t.about.passed(stats.length)}</strong> · {t.about.failed}
               </>
             ) : (
               <>
-                {passed} of {stats.length} passed
+                {t.about.progress(passed, stats.length)}
                 {hold && commandTyped && (
-                  <span className={styles.scrollHint}>scroll to run the next test ↓</span>
+                  <span className={styles.scrollHint}>{t.about.scrollHint}</span>
                 )}
               </>
             )}

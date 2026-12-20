@@ -1,11 +1,13 @@
 import styles from "./styles.module.css";
 import JehadAliText from "../Logo";
+import { useT } from "../../../../i18n";
 import { scrollToSection, useActiveSection } from "../SectionTabs/sections";
 
 // The nav bar: logo on the left, links on the right, green line underneath.
 // It stays fixed at the top while you are in the top section (the hero)
 // and slides away once you reach the About section.
 export default function TopBar() {
+  const t = useT().nav;
   const pastHero = useActiveSection() >= 1;
 
   return (
@@ -16,17 +18,17 @@ export default function TopBar() {
       <button
         type="button"
         className={styles.logo}
-        aria-label="Back to top"
+        aria-label={t.backToTop}
         onClick={() => scrollToSection("top")}
       >
         <JehadAliText />
       </button>
       <nav className={styles.links} aria-label="Main">
         <button type="button" onClick={() => scrollToSection("work")}>
-          Works
+          {t.works}
         </button>
         <button type="button" onClick={() => scrollToSection("about")}>
-          About
+          {t.about}
         </button>
       </nav>
     </header>

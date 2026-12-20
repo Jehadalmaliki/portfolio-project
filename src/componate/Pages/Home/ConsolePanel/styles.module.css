@@ -13,9 +13,9 @@
     width: 250px;
     box-sizing: border-box;
     overflow: hidden;
-    background: #020f04;
-    border-left: 1px solid #1d5a2a;
-    font-family: "Courier New", Courier, monospace;
+    background: var(--c-bg-deep);
+    border-left: 1px solid var(--c-line);
+    font-family: "Courier New", Courier, "Cairo", monospace;
     font-size: 0.78rem;
   }
 }
@@ -24,25 +24,53 @@
   display: inline-block;
   margin: 0;
   padding: 0.6rem 1rem;
-  border-bottom: 2px solid #43ee61;
-  color: #43ee61;
+  border-bottom: 2px solid var(--c-accent);
+  color: var(--c-accent);
   font-weight: bold;
 }
 
 .code {
   padding-top: 0.75rem;
-  border-top: 1px solid #1d5a2a;
+  border-top: 1px solid var(--c-line);
 }
 
+/* Blocks of sections you have passed are dimmed, colours and all (the
+   opacity is set in the component). */
 .block {
   overflow: hidden;
-  color: #5f9a6a;
-  transition: color 0.3s ease;
+  color: var(--c-text);
+  filter: saturate(0.6);
+  transition: filter 0.3s ease;
 }
 
 /* The block of the section you are in is the bright one. */
 .current {
-  color: #d7e8d9;
+  filter: none;
+}
+
+/* Editor colours for the code. */
+.keyword {
+  color: var(--c-pink);
+}
+
+.string {
+  color: var(--c-yellow);
+}
+
+.num {
+  color: var(--c-orange);
+}
+
+.call {
+  color: var(--c-blue);
+}
+
+.prop {
+  color: var(--c-teal);
+}
+
+.punct {
+  color: var(--c-purple);
 }
 
 .line {
@@ -68,12 +96,13 @@ button.line {
   flex: none;
   width: 2.2rem;
   padding-right: 0.7rem;
-  color: #2c5a35;
+  color: var(--c-line-2);
   text-align: right;
 }
 
 .comment {
-  color: #43ee61;
+  color: var(--c-accent);
+  font-style: italic;
 }
 
 button.line:hover .comment,

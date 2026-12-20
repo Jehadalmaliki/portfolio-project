@@ -1,6 +1,6 @@
 .container {
   display: flex;
-  background-color: #43ee61;
+  background-color: var(--c-accent);
   height: calc(100vh - 0px);
 
 }
@@ -11,7 +11,7 @@
   opacity: 0;
   padding: 0;
   margin: 0;
-  border-right: 1px solid #43ee61;
+  border-right: 1px solid var(--c-accent);
 
 }
 
@@ -31,6 +31,6 @@
   opacity: 0;
   padding: 0;
   margin: 0;
-  background-color: #031c07;
+  background-color: var(--c-bg);
   
 }

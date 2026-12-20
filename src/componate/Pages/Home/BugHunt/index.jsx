@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import styles from "./styles.module.css";
+import { useT } from "../../../../i18n";
 
 // Each bug is "fixed" with one of my tools when it is caught.
 const SKILLS = ["Playwright", "Karate", "k6", "Postman", "Promptfoo"];
@@ -15,6 +16,7 @@ const randomSpot = () => ({
 
 // One bug that wanders around the pane until it is clicked.
 function Bug({ skill, layer, onCatch }) {
+  const t = useT().bugs;
   const spot = useRef(randomSpot());
   const [move, setMove] = useState({ ...spot.current, angle: 0, time: 0 });
   const [caught, setCaught] = useState(false);
@@ -68,7 +70,7 @@ function Bug({ skill, layer, onCatch }) {
             animate={{ y: -46, opacity: [0, 1, 1, 0] }}
             transition={{ duration: 2.2, ease: "easeOut" }}
           >
-            ✓ caught with {skill}
+            {t.caughtWith(skill)}
           </motion.span>
         </>
       ) : (
@@ -87,7 +89,7 @@ function Bug({ skill, layer, onCatch }) {
             </g>
             <circle cx="16" cy="8.5" r="4" fill="currentColor" />
             <ellipse cx="16" cy="19" rx="7.5" ry="9" fill="currentColor" />
-            <path d="M16 11v17M9.5 16h13M9.5 22h13" stroke="#031c07" strokeWidth="1.5" fill="none" />
+            <path d="M16 11v17M9.5 16h13M9.5 22h13" stroke="var(--c-bg)" strokeWidth="1.5" fill="none" />
           </svg>
         </motion.button>
       )}
@@ -99,6 +101,7 @@ function Bug({ skill, layer, onCatch }) {
 // catches it and shows which tool fixed it. When all are caught, the
 // build is "ready to ship", and a new batch appears a little later.
 export default function BugHunt() {
+  const t = useT().bugs;
   const layer = useRef(null);
   const still = useReducedMotion();
   const [round, setRound] = useState(0);
@@ -136,10 +139,10 @@ export default function BugHunt() {
             transition={{ duration: 0.3 }}
           >
             {allCaught
-              ? "✓ all bugs caught. ready to ship"
+              ? t.all
               : caught === 0
-              ? "catch the bugs: click one"
-              : `bugs caught: ${caught}/${SKILLS.length}`}
+              ? t.start
+              : t.count(caught, SKILLS.length)}
           </motion.span>
         </AnimatePresence>
       </p>

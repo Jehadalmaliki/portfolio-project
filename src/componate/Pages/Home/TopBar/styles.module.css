@@ -10,7 +10,7 @@
   box-sizing: border-box;
   height: 10vh;
   padding: 0 2rem;
-  border-bottom: 2px solid #43ee61;
+  border-bottom: 2px solid var(--c-accent);
   transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
@@ -26,7 +26,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #43ee61;
+  color: var(--c-accent);
   text-align: left;
 }
 
@@ -45,7 +45,7 @@
   padding: 5px;
   border: 0;
   background: none;
-  color: #43ee61;
+  color: var(--c-accent);
   font-family: inherit;
   font-size: 20px;
   text-transform: uppercase;
@@ -53,7 +53,7 @@
 
 .links button:hover,
 .links button:focus-visible {
-  color: #3f894c;
+  color: var(--c-accent-dim);
 }
 
 @media (max-width: 480px) {

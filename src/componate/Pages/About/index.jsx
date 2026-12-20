@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import styles from "./styles.module.css";
+import { useT } from "../../../i18n";
 import AboutIntro from "./AboutIntro";
-import Pipeline from "./Pipeline";
+import SkillStack from "./SkillStack";
 import QaWords from "./QaWords";
-import Experience from "./Experience";
-import Contact from "./Contact";
+import Outro from "./Outro";
 import WorkZoom from "./WorkZoom";
+import CaseFiles from "./CaseFiles";
 
 const slide = {
   hidden: { opacity: 0, x: -40 },
@@ -22,18 +23,13 @@ const inView = {
 // `embedded` is used on the home page, where About follows the hero.
 export const About = ({ embedded = false }) => {
   const { hash } = useLocation();
-
+  const t = useT();
   // Scroll to a section when arriving with a link such as /about#work.
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
     else if (!embedded) window.scrollTo(0, 0);
   }, [hash, embedded]);
-
-  // Contact appears only once Experience has
-  // been shown completely. It stays shown after that.
-  const [experienceDone, setExperienceDone] = useState(false);
-  const finishExperience = useCallback(() => setExperienceDone(true), []);
 
   return (
     <div
@@ -48,12 +44,12 @@ export const About = ({ embedded = false }) => {
         transition={{ duration: 0.6 }}
       >
         <Link to="/" className={styles.back}>
-          ← Home
+          {t.nav.home}
         </Link>
         <nav className={styles.links} aria-label="Sections">
-          <a href="#what-i-do">What I do</a>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
+          <a href="#what-i-do">{t.nav.whatIDo}</a>
+          <a href="#work">{t.nav.work}</a>
+          <a href="#experience">{t.nav.experience}</a>
         </nav>
       </motion.header>
       )}
@@ -66,22 +62,18 @@ export const About = ({ embedded = false }) => {
         <section id="what-i-do" className={styles.wordsSection}>
           <QaWords />
           <motion.h2 className={styles.heading} variants={slide} {...inView}>
-            What I do
+            {t.headings.whatIDo}
           </motion.h2>
-          <Pipeline />
+          <SkillStack />
         </section>
 
         <WorkZoom />
 
-        <Experience onComplete={finishExperience} />
+        <CaseFiles />
 
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={experienceDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-        >
-          <Contact />
-        </motion.div>
+        {/* Experience and Contact, with the bars of light that close between them. */}
+        <Outro />
+
       </main>
     </div>
   );

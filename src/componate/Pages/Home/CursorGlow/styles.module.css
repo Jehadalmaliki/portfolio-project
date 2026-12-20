@@ -20,7 +20,7 @@
   top: 0;
   left: 0;
   border-radius: 50%;
-  background: #43ee61;
+  background: var(--c-accent);
   filter: blur(6px);
   mix-blend-mode: screen;
 }
@@ -58,16 +58,16 @@
 @keyframes pulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px rgba(67, 238, 97, 0.7)) blur(0.4px);
+    filter: drop-shadow(0 0 3px rgb(var(--c-accent-rgb) / 0.7)) blur(0.4px);
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(67, 238, 97, 1)) blur(0.4px);
+    filter: drop-shadow(0 0 12px rgb(var(--c-accent-rgb) / 1)) blur(0.4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bug svg {
     animation: none;
-    filter: drop-shadow(0 0 6px rgba(67, 238, 97, 0.9));
+    filter: drop-shadow(0 0 6px rgb(var(--c-accent-rgb) / 0.9));
   }
 }

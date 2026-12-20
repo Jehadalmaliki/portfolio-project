@@ -44,26 +44,31 @@ export const work = [
   {
     title: "E2E automation framework",
     where: "HIGHBASE",
+    caseStudy: "highbase",
     text: "Built the automation framework for a bilingual (Arabic/English) B2B marketplace, adding automated regression coverage where none existed.",
   },
   {
     title: "One-click bug reporter",
     where: "HIGHBASE",
+    caseStudy: "highbase",
     text: "A browser extension that captures a screenshot, network logs and console output, then creates and assigns a Jira ticket in one action.",
   },
   {
     title: "Playwright layer over Karate",
     where: "Fastn",
+    caseStudy: "fastn",
     text: "Added a Playwright E2E layer on top of the existing Karate API suite, cutting regression testing time by 90%.",
   },
   {
     title: "Automated LLM evaluation",
     where: "Fastn",
+    caseStudy: "fastn",
     text: "Introduced Promptfoo to test non-deterministic AI output as part of the release process.",
   },
   {
     title: "Internal training platform",
     where: "HIGHBASE",
+    caseStudy: "highbase",
     text: "Built with Next.js and Supabase to onboard new hires and roll out new feature releases across the team.",
   },
 ];

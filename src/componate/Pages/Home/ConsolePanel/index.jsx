@@ -10,6 +10,29 @@ import { sections, scrollToSection, useActiveSection } from "../SectionTabs/sect
 // the element and reset the page scroll, which stops a smooth scroll halfway.
 const LINE_HEIGHT = 19.2;
 
+// Colours a line of code like an editor does: comments, strings, keywords,
+// numbers, function calls and property names each get their own colour.
+const TOKENS =
+  /(\/\/.*$)|("[^"]*")|\b(const|while|true|false)\b|\b(\d+)\b|([A-Za-z_]\w*)(?=\()|(?<=\.)([A-Za-z_]\w*)|([A-Za-z_]\w*)(?=:)|([{}()[\];,.]|[-+]?=)/g;
+const KINDS = ["comment", "string", "keyword", "num", "call", "prop", "prop", "punct"];
+
+function Code({ text }) {
+  const parts = [];
+  let last = 0;
+  for (const match of text.matchAll(TOKENS)) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const kind = KINDS[match.slice(1).findIndex((group) => group !== undefined)];
+    parts.push(
+      <span key={match.index} className={styles[kind]}>
+        {match[0]}
+      </span>
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <span>{parts}</span>;
+}
+
 export default function ConsolePanel() {
   const active = useActiveSection();
   const visible = active >= 1; // hidden during the hero (index 0)
@@ -29,6 +52,7 @@ export default function ConsolePanel() {
     <motion.aside
       className={styles.panel}
       aria-label="Sections"
+      dir="ltr"
       initial={{ x: "100%" }}
       animate={{ x: 0 }}
       exit={{ x: "100%" }}
@@ -44,7 +68,8 @@ export default function ConsolePanel() {
               initial={{ height: 0, opacity: 0 }}
               animate={{
                 height: (section.code.length + 2) * LINE_HEIGHT,
-                opacity: 1,
+                // Blocks of sections you have passed are dimmed.
+                opacity: i === shown.length - 1 ? 1 : 0.45,
               }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
@@ -60,7 +85,7 @@ export default function ConsolePanel() {
               {section.code.map((text, n) => (
                 <p key={n} className={styles.line}>
                   <span className={styles.number}>{starts[i] + n + 1}</span>
-                  <span>{text}</span>
+                  <Code text={text} />
                 </p>
               ))}
               <p className={styles.line}>

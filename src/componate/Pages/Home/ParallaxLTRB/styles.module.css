@@ -19,7 +19,7 @@
 }
 
 .text {
-  color: rgb(70, 234, 37);
+  color: var(--c-accent-hot);
   font-weight: 700;
   font-size: 0.7rem;
   margin: 15rem 3rem;
@@ -29,14 +29,14 @@
   line-height: 0px;
   text-transform: uppercase;
   letter-spacing: 0.2rem;
-  background-color: #031c07;
-  border-top: 1px solid #43ee61;
-  border-right: 1px solid #43ee61;
+  background-color: var(--c-bg);
+  border-top: 1px solid var(--c-accent);
+  border-right: 1px solid var(--c-accent);
   border-radius: 6px;
 } 
 
 .text a{
   margin: 1rem 0.5rem;
-  color: rgb(70, 234, 37);
+  color: var(--c-accent-hot);
 }
 

@@ -1,37 +1,40 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./styles.module.css";
+import { useT } from "../../../../i18n";
 import fastnImg from "../../../../assets/images/fastn.jpg";
 import highbaseImg from "../../../../assets/images/highbase.jpg";
 import healingImg from "../../../../assets/images/healing-site.jpg";
 
+// The words of each card (role, text, link labels) are in src/i18n, in the
+// same order as here.
 const projects = [
   {
     name: "Fastn",
-    role: "Lead QA Engineer · 2024 – 2026",
-    text: "Led QA for an integration platform. A Playwright layer over the Karate API suite cut regression time by 90%.",
     img: fastnImg,
-    bg: "#0e4a1c",
-    links: [{ label: "Website", href: "https://fastn.ai" }],
+    bg: "var(--c-card-1)",
+    links: [
+      { href: "#case-fastn", internal: true },
+      { href: "https://fastn.ai" },
+    ],
   },
   {
     name: "HIGHBASE",
-    role: "QA Engineer · 2025 – Present",
-    text: "First QA hire for a bilingual B2B marketplace. Built the E2E automation framework from scratch.",
     img: highbaseImg,
-    bg: "#1f7a34",
+    bg: "var(--c-accent-deep)",
     position: "top right", // Arabic layout: the logo is on the right
-    links: [{ label: "Website", href: "https://highbasemarket.com" }],
+    links: [
+      { href: "#case-highbase", internal: true },
+      { href: "https://highbasemarket.com" },
+    ],
   },
   {
     name: "Healing",
-    role: "Full-stack team project",
-    text: "An online therapy booking platform, built with a team of developers.",
     img: healingImg,
-    bg: "#3a9c48",
+    bg: "var(--c-card-3)",
     links: [
-      { label: "Demo", href: "https://idev-therapist.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/202212-GIZ-YE-FEW/iDev" },
+      { href: "https://idev-therapist.vercel.app/" },
+      { href: "https://github.com/202212-GIZ-YE-FEW/iDev" },
     ],
   },
 ];
@@ -40,6 +43,8 @@ const projects = [
 // green and shows the site screenshot as a framed picture. While the next card
 // slides up over it, the covered card shrinks back and darkens.
 function Card({ project, index, total, progress }) {
+  const t = useT();
+  const words = t.projects[index];
   const behind = total - 1 - index; // how many cards will end up on top of it
   const start = total > 1 ? index / (total - 1) : 0;
   const scale = useTransform(progress, [start, 1], [1, 1 - behind * 0.04]);
@@ -55,7 +60,7 @@ function Card({ project, index, total, progress }) {
         <img
           className={styles.shot}
           src={project.img}
-          alt={`${project.name} website`}
+          alt={t.projectAlt(project.name)}
           style={{ objectPosition: project.position }}
         />
         <div className={styles.body}>
@@ -63,13 +68,17 @@ function Card({ project, index, total, progress }) {
             0{index + 1} / 0{total}
           </p>
           <h2 className={styles.name}>{project.name}</h2>
-          <p className={styles.role}>{project.role}</p>
-          <p className={styles.text}>{project.text}</p>
+          <p className={styles.role}>{words.role}</p>
+          <p className={styles.text}>{words.text}</p>
           <p className={styles.links}>
-            {project.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.label} ↗
-              </a>
+            {project.links.map((l, i) => (
+              l.internal ? (
+                <a key={l.href} href={l.href}>{words.links[i]} ↓</a>
+              ) : (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                  {words.links[i]} ↗
+                </a>
+              )
             ))}
           </p>
         </div>

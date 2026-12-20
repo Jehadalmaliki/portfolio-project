@@ -1,0 +1,15 @@
+/* The svg fills the box; the box gets its size and layout from the class it
+   is given. ":where" gives these defaults no weight, so the icon's own class
+   (for example "display: block" on the contact icons, which stacks them
+   vertically) always wins, whatever order the stylesheets load in. */
+:where(.themedIcon) {
+  display: inline-block;
+  box-sizing: content-box;
+  vertical-align: baseline; /* sits in a line of text exactly as an <img> does */
+}
+
+.themedIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,14 +1,15 @@
 import React from 'react';
+import Icon from '../../../Icon';
 import './styles.css';
 import { motion } from 'framer-motion';
-import k6Icon from '../../../../assets/tech-icons/k6.svg';
-import postmanIcon from '../../../../assets/tech-icons/postman.svg';
-import jiraIcon from '../../../../assets/tech-icons/jira.svg';
-import posthogIcon from '../../../../assets/tech-icons/posthog.svg';
-import githubActionsIcon from '../../../../assets/tech-icons/githubactions.svg';
-import linearIcon from '../../../../assets/tech-icons/linear.svg';
-import gitIcon from '../../../../assets/tech-icons/git.svg';
-import javascriptIcon from '../../../../assets/tech-icons/javascript.svg';
+import k6Icon from '../../../../assets/tech-icons/k6.svg?raw';
+import postmanIcon from '../../../../assets/tech-icons/postman.svg?raw';
+import jiraIcon from '../../../../assets/tech-icons/jira.svg?raw';
+import posthogIcon from '../../../../assets/tech-icons/posthog.svg?raw';
+import githubActionsIcon from '../../../../assets/tech-icons/githubactions.svg?raw';
+import linearIcon from '../../../../assets/tech-icons/linear.svg?raw';
+import gitIcon from '../../../../assets/tech-icons/git.svg?raw';
+import javascriptIcon from '../../../../assets/tech-icons/javascript.svg?raw';
 function FerrisWheel() {
   const ferrisOfTechs = [
     { name: 'k6', icon: k6Icon },
@@ -55,11 +56,7 @@ function FerrisWheel() {
          
         >
           <div className="image-parent">
-            <img
-              className="tech-icon"
-              src={tech.icon}
-              alt={tech.name}
-            />
+            <Icon className="tech-icon" svg={tech.icon} label={tech.name} />
           </div>
         </motion.div>
       ))}

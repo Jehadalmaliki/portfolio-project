@@ -1,13 +1,14 @@
 import { useRef } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import styles from "./styles.module.css";
 import LogRain from "./LogRain";
 import { career } from "../../../data/profile";
+import { useData, useT } from "../../../i18n";
 
 // Where each lane's line runs in the graph column (0–60 wide), and its colour.
 const LANES = {
-  qa: { x: 42, color: "#43ee61" },
-  dev: { x: 18, color: "#5ab8ff" },
+  qa: { x: 42, color: "var(--c-accent)" },
+  dev: { x: 18, color: "var(--c-blue)" },
 };
 const COUNT = career.length;
 
@@ -106,8 +107,9 @@ function Commit({ commit, index, progress }) {
 // The blue lane is my developer path; the green lane is QA, which branches
 // off it at my first QA role. The graph line grows with the scroll, from
 // one commit to the next, and each job appears as the line reaches it.
-// `onComplete` is called once the line has reached the last job.
-export default function Experience({ onComplete }) {
+export default function Experience() {
+  const t = useT();
+  const { career } = useData();
   const listRef = useRef(null);
   // 0 when the top of the list is 70% of the way down the screen,
   // 1 when the bottom of the list reaches the bottom of the screen.
@@ -115,16 +117,13 @@ export default function Experience({ onComplete }) {
     target: listRef,
     offset: ["start 70%", "end end"],
   });
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (progress >= 0.999 && onComplete) onComplete();
-  });
-
   return (
     <section id="experience" className={styles.rainSection}>
-      <LogRain />
-      <h2 className={styles.heading}>Experience</h2>
+      <div className={styles.expFade}>
+      <LogRain className={styles.rainInExperience} />
+      <h2 className={styles.heading}>{t.headings.experience}</h2>
       <div className={styles.gitWindow}>
-        <p className={styles.gitCommand}>
+        <p className={styles.gitCommand} dir="ltr">
           <span>$ git log --graph career</span>
           <span className={styles.gitLegend}>
             <i style={{ background: LANES.qa.color }} /> qa
@@ -141,6 +140,7 @@ export default function Experience({ onComplete }) {
             />
           ))}
         </ol>
+      </div>
       </div>
     </section>
   );
